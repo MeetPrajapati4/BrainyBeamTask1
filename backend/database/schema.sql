@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  role ENUM('customer','admin') NOT NULL DEFAULT 'customer',
+  totp_box VARCHAR(256),
+  last_step BIGINT NOT NULL DEFAULT -1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CHECK ((role = 'admin') = (totp_box IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS uploads (
+  id CHAR(36) PRIMARY KEY,
+  owner_id INT UNSIGNED NOT NULL,
+  mime VARCHAR(30) NOT NULL,
+  bytes INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (owner_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS admin_challenges (
+  user_id INT UNSIGNED PRIMARY KEY,
+  nonce CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+private-uploads/
+*.log
+*.pem
+*.key
+*.sql.gz
+.DS_Store

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #243d30;
+  --accent: #b83d20;
+  --line: #dcded3;
+  background: #fcfbf6;
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+}
+#root {min-height:100svh;display:flex;flex-direction:column}
+main {flex:1;display:grid;align-items:center;padding-block:3rem}
+.wrap {width:min(1120px,89%);margin-inline:auto}
+.brand {font: bold 29px Georgia,serif;letter-spacing:-1.5px}
+.brand span {color:var(--accent)}
+button, a {cursor:pointer}
+a:hover, button:hover {color:var(--accent)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+button:disabled {opacity:.6;cursor:wait}
+.pill {display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--ink);color:white;padding:13px 23px;font-size:15px;font-weight:600;border-radius:5px}
+.pill:hover {background:#365640;color:white}
+h1 {font:normal 40px/1.13 Georgia,serif;letter-spacing:-1.5px}
+.panel {width:min(100%,380px);margin:auto;display:grid;gap:20px;overflow-wrap:anywhere}
+.panel p {color:#536057}
+.panel label {font-size:14px;font-weight:600}
+.panel input {display:block;background:white;padding:12px;border:1px solid #aeb6ac;border-radius:5px;margin-top:6px;width:100%;font-size:16px;font-weight:400}
+.panel [role=alert] {color:#a33319}
+.panel a {text-decoration:underline;text-underline-offset:4px}
+
+header {border-bottom:1px solid var(--line);padding:21px 0}
+header small {border-left:1px solid #bfc4bb;padding-left:16px;margin-left:16px;font-size:15px}
