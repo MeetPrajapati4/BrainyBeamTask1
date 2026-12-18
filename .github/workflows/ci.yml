@@ -25,7 +25,7 @@ jobs:
           - 127.0.0.1:3306:3306
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1"
-          --health-interval=5s --health-timeout=3s --health-retries=20
+          --health-interval=5s --health-timeout=3s --health-retries=30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +34,11 @@ jobs:
           cache: 'npm'
           cache-dependency-path: package-lock.json
       - run: npm ci
+      - run: |
+          for i in $(seq 1 30); do
+            mysqladmin ping -h 127.0.0.1 -u root 2>/dev/null && break
+            sleep 2
+          done
       - run: mysql -h 127.0.0.1 -u root umamigo_test < database/schema.sql
       - run: npm test
         env:
@@ -43,8 +48,8 @@ jobs:
           DB_USER: umamigo_app
           DB_PASSWORD: testpass
           DB_NAME: umamigo_test
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          TOTP_KEY: ${{ secrets.TOTP_KEY }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET || '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef' }}
+          TOTP_KEY: ${{ secrets.TOTP_KEY || 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210' }}
 
   frontend:
     runs-on: ubuntu-latest
