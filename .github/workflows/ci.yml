@@ -35,15 +35,8 @@ jobs:
           cache: 'npm'
           cache-dependency-path: package-lock.json
       - run: npm ci
-      - run: npm run db:init
-        env:
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_USER: umamigo_app
-          DB_PASSWORD: testpass
-          DB_NAME: umamigo_test
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          TOTP_KEY: ${{ secrets.TOTP_KEY }}
+      - run: mysql -h 127.0.0.1 -u root -proot -e "CREATE DATABASE IF NOT EXISTS umamigo_test CHARACTER SET utf8mb4; CREATE USER IF NOT EXISTS 'umamigo_app'@'127.0.0.1' IDENTIFIED BY 'testpass'; GRANT SELECT, INSERT, UPDATE ON umamigo_test.* TO 'umamigo_app'@'127.0.0.1';"
+      - run: mysql -h 127.0.0.1 -u root -proot umamigo_test < database/schema.sql
       - run: npm test
         env:
           RUN_DB_TESTS: 1
