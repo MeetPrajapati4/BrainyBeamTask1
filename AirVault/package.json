@@ -1,0 +1,12 @@
+{
+  "name": "airvault",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [],
+  "scripts": {
+    "dev": "concurrently -k -n admin,backend,frontend -c cyan,yellow,green \"npm --prefix admin run dev\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
